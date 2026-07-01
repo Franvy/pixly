@@ -1,0 +1,468 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   Geist design tokens — Vercel's design system (light + dark)
+   Light values: /design.md · Dark values: /design.dark.md
+   Colors are the sRGB hex baseline ("use the hex tokens everywhere").
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Fonts (loaded via Google Fonts <link> in layout) */
+  --font-geist-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'Hiragino Sans GB',
+    sans-serif;
+  --font-geist-mono: 'Geist Mono', ui-monospace, SFMono-Regular, 'SF Mono',
+    Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Surfaces */
+  --background-100: #ffffff;
+  --background-200: #fafafa;
+
+  /* Gray (solid — text and opaque fills) */
+  --gray-100: #f2f2f2;
+  --gray-200: #ebebeb;
+  --gray-300: #e6e6e6;
+  --gray-400: #eaeaea;
+  --gray-500: #c9c9c9;
+  --gray-600: #a8a8a8;
+  --gray-700: #8f8f8f;
+  --gray-800: #7d7d7d;
+  --gray-900: #4d4d4d;
+  --gray-1000: #171717;
+
+  /* Gray alpha (translucent — borders, dividers, overlays, hovers) */
+  --gray-alpha-100: #0000000d;
+  --gray-alpha-200: #00000015;
+  --gray-alpha-300: #0000001a;
+  --gray-alpha-400: #00000014;
+  --gray-alpha-500: #00000036;
+  --gray-alpha-600: #0000003d;
+  --gray-alpha-700: #00000070;
+  --gray-alpha-800: #00000082;
+  --gray-alpha-900: #000000b3;
+  --gray-alpha-1000: #000000e8;
+
+  /* Blue — success, links, focus */
+  --blue-100: #f0f7ff;
+  --blue-200: #e9f4ff;
+  --blue-300: #dfefff;
+  --blue-400: #cae7ff;
+  --blue-500: #94ccff;
+  --blue-600: #48aeff;
+  --blue-700: #006bff;
+  --blue-800: #0059ec;
+  --blue-900: #005ff2;
+  --blue-1000: #002359;
+
+  /* Red — errors */
+  --red-100: #ffeeef;
+  --red-200: #ffe8ea;
+  --red-300: #ffe3e4;
+  --red-400: #ffd7d6;
+  --red-500: #ffb1b3;
+  --red-600: #ff676d;
+  --red-700: #fc0035;
+  --red-800: #ea001d;
+  --red-900: #d8001b;
+  --red-1000: #47000c;
+
+  /* Amber — warnings */
+  --amber-100: #fff6de;
+  --amber-200: #fff4cf;
+  --amber-300: #fff1c1;
+  --amber-400: #ffdc73;
+  --amber-500: #ffc543;
+  --amber-600: #ffa600;
+  --amber-700: #ffae00;
+  --amber-800: #ff9300;
+  --amber-900: #aa4d00;
+  --amber-1000: #561900;
+
+  /* Green */
+  --green-100: #ecfdec;
+  --green-200: #e5fce7;
+  --green-300: #d3fad1;
+  --green-400: #b9f5bc;
+  --green-500: #82eb8d;
+  --green-600: #4ce15e;
+  --green-700: #28a948;
+  --green-800: #279141;
+  --green-900: #107d32;
+  --green-1000: #003a00;
+
+  /* Teal */
+  --teal-100: #defffb;
+  --teal-200: #ddfef6;
+  --teal-300: #ccf9f1;
+  --teal-400: #b1f7ec;
+  --teal-500: #52f0db;
+  --teal-600: #00e3c4;
+  --teal-700: #00ac96;
+  --teal-800: #00927f;
+  --teal-900: #007f70;
+  --teal-1000: #003f34;
+
+  /* Purple */
+  --purple-100: #faf0ff;
+  --purple-200: #f9f0ff;
+  --purple-300: #f6e8ff;
+  --purple-400: #f2d9ff;
+  --purple-500: #dfa7ff;
+  --purple-600: #c979ff;
+  --purple-700: #a000f8;
+  --purple-800: #8500d1;
+  --purple-900: #7d00cc;
+  --purple-1000: #2f004e;
+
+  /* Pink */
+  --pink-100: #ffe8f6;
+  --pink-200: #ffe8f3;
+  --pink-300: #ffdfeb;
+  --pink-400: #ffd3e1;
+  --pink-500: #fdb3cc;
+  --pink-600: #f97ea7;
+  --pink-700: #f22782;
+  --pink-800: #e4106e;
+  --pink-900: #c41562;
+  --pink-1000: #460523;
+
+  /* Focus ring (two layer: surface gap + accent) */
+  --focus-ring-gap: #ffffff;
+  --focus-ring-color: #006bff;
+
+  /* Elevation */
+  --shadow-card: 0 2px 2px rgba(0, 0, 0, 0.04);
+  --shadow-popover: 0 1px 1px rgba(0, 0, 0, 0.02),
+    0 4px 8px -4px rgba(0, 0, 0, 0.04), 0 16px 24px -8px rgba(0, 0, 0, 0.06);
+  --shadow-modal: 0 1px 1px rgba(0, 0, 0, 0.02),
+    0 8px 16px -4px rgba(0, 0, 0, 0.04), 0 24px 32px -8px rgba(0, 0, 0, 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background-100: #000000;
+  --background-200: #0a0a0a;
+
+  --gray-100: #1a1a1a;
+  --gray-200: #1f1f1f;
+  --gray-300: #292929;
+  --gray-400: #2e2e2e;
+  --gray-500: #454545;
+  --gray-600: #878787;
+  --gray-700: #8f8f8f;
+  --gray-800: #7d7d7d;
+  --gray-900: #a0a0a0;
+  --gray-1000: #ededed;
+
+  --gray-alpha-100: #ffffff12;
+  --gray-alpha-200: #ffffff17;
+  --gray-alpha-300: #ffffff21;
+  --gray-alpha-400: #ffffff24;
+  --gray-alpha-500: #ffffff3d;
+  --gray-alpha-600: #ffffff82;
+  --gray-alpha-700: #ffffff8a;
+  --gray-alpha-800: #ffffff78;
+  --gray-alpha-900: #ffffff9c;
+  --gray-alpha-1000: #ffffffeb;
+
+  --blue-100: #06193a;
+  --blue-200: #022248;
+  --blue-300: #002f62;
+  --blue-400: #003674;
+  --blue-500: #00418b;
+  --blue-600: #0090ff;
+  --blue-700: #006efe;
+  --blue-800: #005be7;
+  --blue-900: #47a8ff;
+  --blue-1000: #eaf6ff;
+
+  --red-100: #330a11;
+  --red-200: #440d13;
+  --red-300: #5d0e17;
+  --red-400: #6f101b;
+  --red-500: #88151f;
+  --red-600: #f32e40;
+  --red-700: #f13242;
+  --red-800: #e2162a;
+  --red-900: #ff565f;
+  --red-1000: #ffe9ed;
+
+  --amber-100: #2a1700;
+  --amber-200: #361900;
+  --amber-300: #502800;
+  --amber-400: #5b3000;
+  --amber-500: #703e00;
+  --amber-600: #ed9a00;
+  --amber-700: #ffae00;
+  --amber-800: #ff9300;
+  --amber-900: #ff9300;
+  --amber-1000: #fff3d5;
+
+  --green-100: #002608;
+  --green-200: #00320b;
+  --green-300: #003a0e;
+  --green-400: #004615;
+  --green-500: #006717;
+  --green-600: #00952d;
+  --green-700: #00ac3a;
+  --green-800: #009432;
+  --green-900: #00ca50;
+  --green-1000: #d8ffe4;
+
+  --teal-100: #00231b;
+  --teal-200: #002b22;
+  --teal-300: #003d34;
+  --teal-400: #004035;
+  --teal-500: #006354;
+  --teal-600: #009e86;
+  --teal-700: #00aa95;
+  --teal-800: #00927f;
+  --teal-900: #00cfb7;
+  --teal-1000: #cbfff5;
+
+  --purple-100: #290c33;
+  --purple-200: #341142;
+  --purple-300: #47185e;
+  --purple-400: #541a76;
+  --purple-500: #642290;
+  --purple-600: #9440d5;
+  --purple-700: #9440d5;
+  --purple-800: #7d2bba;
+  --purple-900: #c472fb;
+  --purple-1000: #fbecff;
+
+  --pink-100: #310d1e;
+  --pink-200: #420c25;
+  --pink-300: #571032;
+  --pink-400: #5d0c34;
+  --pink-500: #76063f;
+  --pink-600: #ba0056;
+  --pink-700: #f12b82;
+  --pink-800: #e7006d;
+  --pink-900: #ff4d8d;
+  --pink-1000: #ffe9f4;
+
+  --focus-ring-gap: #000000;
+  --focus-ring-color: #47a8ff;
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.16);
+  --shadow-popover: 0 1px 1px rgba(0, 0, 0, 0.2),
+    0 4px 8px -4px rgba(0, 0, 0, 0.4), 0 16px 24px -8px rgba(0, 0, 0, 0.5);
+  --shadow-modal: 0 1px 1px rgba(0, 0, 0, 0.2),
+    0 8px 16px -4px rgba(0, 0, 0, 0.4), 0 24px 32px -8px rgba(0, 0, 0, 0.5);
+}
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-geist-sans);
+    background: var(--background-200);
+    color: var(--gray-1000);
+    @apply antialiased;
+  }
+}
+
+/* ============================================================================
+   Typography tokens — apply these instead of setting size/weight by hand.
+   ========================================================================== */
+@layer components {
+  .t-heading-32 {
+    font-family: var(--font-geist-sans);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 600;
+    letter-spacing: -1.28px;
+  }
+  .t-heading-24 {
+    font-family: var(--font-geist-sans);
+    font-size: 24px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.96px;
+  }
+  .t-heading-20 {
+    font-family: var(--font-geist-sans);
+    font-size: 20px;
+    line-height: 26px;
+    font-weight: 600;
+    letter-spacing: -0.4px;
+  }
+  .t-heading-16 {
+    font-family: var(--font-geist-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.32px;
+  }
+  .t-heading-14 {
+    font-family: var(--font-geist-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 600;
+    letter-spacing: -0.28px;
+  }
+  .t-label-16 {
+    font-family: var(--font-geist-sans);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .t-label-14 {
+    font-family: var(--font-geist-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .t-label-13 {
+    font-family: var(--font-geist-sans);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+  .t-label-12 {
+    font-family: var(--font-geist-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+  .t-mono-14 {
+    font-family: var(--font-geist-mono);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+    font-feature-settings: 'tnum' 1;
+  }
+  .t-mono-13 {
+    font-family: var(--font-geist-mono);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+    font-feature-settings: 'tnum' 1;
+  }
+  .t-mono-12 {
+    font-family: var(--font-geist-mono);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    font-feature-settings: 'tnum' 1;
+  }
+  .t-copy-16 {
+    font-family: var(--font-geist-sans);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+  }
+  .t-copy-14 {
+    font-family: var(--font-geist-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+  }
+  .t-copy-13 {
+    font-family: var(--font-geist-sans);
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+  }
+  .t-button-16 {
+    font-family: var(--font-geist-sans);
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .t-button-14 {
+    font-family: var(--font-geist-sans);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .t-button-12 {
+    font-family: var(--font-geist-sans);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  /* Reusable surface primitives */
+  .geist-panel {
+    @apply rounded-xl border border-gray-alpha-400 bg-background-100 shadow-geist-card;
+  }
+  .geist-panel-header {
+    @apply flex items-center justify-between gap-3 border-b border-gray-alpha-300 px-5 py-3.5;
+  }
+}
+
+/* ============================================================================
+   Focus ring — two-layer ring at :focus-visible (surface gap + blue accent).
+   ========================================================================== */
+@layer utilities {
+  .focus-ring {
+    outline: none;
+  }
+  .focus-ring:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--focus-ring-gap), 0 0 0 4px var(--focus-ring-color);
+  }
+}
+
+/* ============================================================================
+   App-specific surfaces (theme-aware)
+   ========================================================================== */
+.checkerboard {
+  --checker: var(--gray-200);
+  background-color: var(--background-100);
+  background-image: linear-gradient(45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--checker) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--checker) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--checker) 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.board-grid-bg {
+  --grid-line: var(--gray-alpha-200);
+  background-color: var(--background-200);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 20px 20px, 20px 20px;
+}
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Native color input: strip default chrome so the swatch fills the control */
+input[type='color'] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+input[type='color']::-webkit-color-swatch {
+  border: none;
+  border-radius: 6px;
+}
+
+/* Honor prefers-reduced-motion: drop nonessential motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
