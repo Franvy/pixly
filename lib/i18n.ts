@@ -20,6 +20,9 @@ export interface Strings {
     repairing: string
     repairDone: string
     repairFailed: string
+    unsupportedType: string
+    tooLarge: string
+    decodeFailed: string
     gen1024: string
     gen1024Done: string
     genFailed: string
@@ -125,6 +128,9 @@ const zh: Strings = {
     repairing: '正在修复…',
     repairDone: '修复完成，可在画板上直接编辑',
     repairFailed: '处理失败，请稍后重试。',
+    unsupportedType: '不支持该文件类型，请上传 PNG / JPG / WebP / GIF / BMP 图片',
+    tooLarge: '文件超过 50 MB，请换一张更小的图片',
+    decodeFailed: '无法解码这张图片，文件可能已损坏',
     gen1024: '正在生成 1024×1024 像素图...',
     gen1024Done: '1024×1024 像素图已生成并开始下载。',
     genFailed: '生成失败。',
@@ -235,6 +241,9 @@ const en: Strings = {
     repairing: 'Repairing…',
     repairDone: 'Repair complete — edit directly on the board',
     repairFailed: 'Processing failed. Please try again.',
+    unsupportedType: 'Unsupported file type. Please use a PNG, JPG, WebP, GIF, or BMP image.',
+    tooLarge: 'File is larger than 50 MB. Please use a smaller image.',
+    decodeFailed: 'This image could not be decoded. The file may be damaged.',
     gen1024: 'Generating 1024×1024 image…',
     gen1024Done: '1024×1024 image generated and downloading.',
     genFailed: 'Generation failed.',

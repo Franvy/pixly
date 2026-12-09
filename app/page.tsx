@@ -17,6 +17,16 @@ const SHOW_BRAND_FEATURES = false
 // 拼豆功能隐藏时传给画板的空目录，避免把画板颜色映射到品牌色（保持模块级常量以稳定引用）。
 const EMPTY_CATALOG: BrandCatalog = { brands: [], entries: [], byHex: new Map(), exactMap: new Map(), loaded: false }
 
+// Keep in sync with the formats and size limit advertised in the upload zone (i18n `upload.formats`).
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024
+const SUPPORTED_MIME = /^image\/(png|jpe?g|webp|gif|bmp|x-ms-bmp)$/i
+const SUPPORTED_EXT = /\.(png|jpe?g|webp|gif|bmp)$/i
+
+// Some drag sources report an empty MIME type, so fall back to the file extension.
+function isSupportedImage(file: File): boolean {
+  return file.type ? SUPPORTED_MIME.test(file.type) : SUPPORTED_EXT.test(file.name)
+}
+
 export default function Home() {
   const { t } = useI18n()
   const loadedCatalog = useBrandCatalog()
@@ -67,9 +77,19 @@ export default function Home() {
     })
   }, [catalog.brands])
 
+  const previewUrlRef = useRef('')
+  React.useEffect(() => () => {
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+  }, [])
+
   const handleFile = useCallback((file: File) => {
+    if (!isSupportedImage(file)) { setStatus(t.status.unsupportedType, 'error'); return }
+    if (file.size > MAX_UPLOAD_BYTES) { setStatus(t.status.tooLarge, 'error'); return }
+    if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
+    const previewUrl = URL.createObjectURL(file)
+    previewUrlRef.current = previewUrl
     setSourceFile(file)
-    setSourceSrc(URL.createObjectURL(file))
+    setSourceSrc(previewUrl)
     boardRef.current?.reset()
     setCanDownload(false)
     setBrandUsage([]); setBoardColors([]); setMeta('')
@@ -104,7 +124,9 @@ export default function Home() {
       setCanDownload(true)
       setStatus(t.status.repairDone, 'ok')
     } catch (err) {
-      setStatus((err as Error)?.message || t.status.repairFailed, 'error')
+      // createImageBitmap rejects with a DOMException when the bytes are not a decodable image.
+      if (err instanceof DOMException) setStatus(t.status.decodeFailed, 'error')
+      else setStatus((err as Error)?.message || t.status.repairFailed, 'error')
     } finally {
       setIsLoading(false)
     }
